@@ -1,18 +1,8 @@
-FROM python:3.9-slim
+FROM szyn/docker-digdag:latest
 
 LABEL maintainer="Tatsuo Kawasaki <kawasaki@wwing.net>" \
-      version="1.0.3" \
+      version="1.0.4" \
       description="GitHub Action for deploying Treasure Workflow projects to Treasure Data CDP"
-
-# Install digdag
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends \
-    curl \
-    openjdk-21-jre-headless && \
-    curl -o /usr/local/bin/digdag --create-dirs -L "https://dl.digdag.io/digdag-latest" && \
-    chmod +x /usr/local/bin/digdag && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
 
 # Copy entrypoint script with executable permission
 COPY --chmod=755 entrypoint.sh /entrypoint.sh

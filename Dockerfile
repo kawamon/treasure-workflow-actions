@@ -1,9 +1,12 @@
-FROM szyn/docker-digdag:latest
+FROM digdag/digdag-python:3.9
 
-LABEL "com.github.actions.name"="Github Actions for Treasure Wofklow"
-LABEL "com.github.actions.description"="Push your project to Treasure Workflow"
-LABEL "repository"="https://github.com/toru-takahashi/treasure-workflow-actions"
-LABEL "maintainer"="Toru Takahashi <torutakahashi.ayashi@gmail.com>"
+LABEL maintainer="Tatsuo Kawasaki <kawasaki@wwing.net>" \
+      version="1.0.0" \
+      description="GitHub Action for deploying Treasure Workflow projects to Treasure Data CDP"
 
+# Copy entrypoint script
 COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+# Set entrypoint
 ENTRYPOINT ["/entrypoint.sh"]

@@ -1,24 +1,26 @@
-name: 'Treasure Workflow'
-description: 'Push your project to Treasure Workflow'
+name: 'Treasure Workflow Deploy'
+description: 'Deploy Treasure Workflow projects to Treasure Data CDP using digdag'
+author: 'Tatsuo Kawasaki'
+branding:
+  icon: 'upload-cloud'
+  color: 'blue'
+
 inputs:
   td_wf_endpoint:
-    description: 'Treasure Workflow API Endpoint'
-    required: true
+    description: 'Treasure Workflow API endpoint'
+    required: false
     default: 'https://api-workflow.treasuredata.com'
   td_master_apikey:
-    description: 'Treasure Data Master API'
+    description: 'Treasure Data Master API Key (store in GitHub Secrets)'
     required: true
   td_wf_project_name:
-    description: 'Treasure Workflow Project Name'
+    description: 'Treasure Workflow project name to deploy'
     required: true
+
 runs:
   using: 'docker'
   image: 'Dockerfile'
   env:
-    td_wf_endpoint: ${{ inputs.td_wf_endpoint }}
-    td_master_apikey: ${{ inputs.td_master_apikey }}
-    td_wf_project_name: ${{ inputs.td_wf_project_name }}
-
-branding:
-  icon: 'check'
-  color: 'blue'
+    TD_WF_ENDPOINT: ${{ inputs.td_wf_endpoint }}
+    TD_MASTER_APIKEY: ${{ inputs.td_master_apikey }}
+    TD_WF_PROJECT_NAME: ${{ inputs.td_wf_project_name }}
